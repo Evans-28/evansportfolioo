@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evans Onyango | GitHub Projects</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#9333ea', // purple-600
+            darkBg: '#0a0a0a',
+            cardBg: '#1a1a1a',
+            lightBg: '#faf5ff',
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    .role-card, .project-card, .skill-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s;
+    }
+    .role-card:hover, .project-card:hover, .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgba(147, 51, 234, 0.3), 0 8px 10px -6px rgba(147, 51, 234, 0.2);
+      border-color: #9333ea;
+    }
+    .project-card:active {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background-color: #9333ea;
+      transition: background-color 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      background-color: #a855f7;
+      box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.4);
+    }
+    .btn-outline {
+      border: 1px solid #9333ea;
+      color: #9333ea;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover {
+      background-color: #9333ea;
+      color: white;
+    }
+    .theme-toggle {
+      background: rgba(147, 51, 234, 0.2);
+      border: 1px solid #9333ea;
+      border-radius: 40px;
+      padding: 5px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+    .theme-toggle:hover {
+      background: rgba(147, 51, 234, 0.4);
+    }
+    .profile-upload-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+    .profile-upload-wrapper input {
+      display: none;
+    }
+    .profile-upload-label {
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .profile-upload-label:hover {
+      opacity: 0.8;
+    }
+    .project-card {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-lightBg text-gray-800 dark:bg-darkBg dark:text-gray-200 font-sans antialiased transition-colors duration-300">
+
+<!-- NAVBAR -->
+<nav class="fixed w-full bg-white/90 dark:bg-black/90 backdrop-blur-sm border-b border-purple-300 dark:border-purple-900 shadow-lg z-50 transition-colors">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+    <h1 class="font-bold text-xl text-purple-700 dark:text-purple-400 tracking-wide">Evans Onyango</h1>
+    <div class="flex items-center gap-6">
+      <div class="space-x-6 text-sm font-medium">
+        <a href="#about" class="hover:text-purple-700 dark:hover:text-purple-400 transition">About</a>
+        <a href="#roles" class="hover:text-purple-700 dark:hover:text-purple-400 transition">Roles</a>
+        <a href="#projects" class="hover:text-purple-700 dark:hover:text-purple-400 transition">Projects</a>
+        <a href="#skills" class="hover:text-purple-700 dark:hover:text-purple-400 transition">Skills</a>
+        <a href="#contact" class="hover:text-purple-700 dark:hover:text-purple-400 transition">Contact</a>
+      </div>
+      <!-- Theme Toggle -->
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <i class="fas fa-sun text-yellow-500 dark:text-yellow-400"></i>
+        <i class="fas fa-moon text-purple-700 dark:text-purple-300"></i>
+        <span class="text-xs font-medium text-gray-700 dark:text-gray-300 w-10" id="themeText">Light</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="pt-28 pb-20">
+  <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <h2 class="text-4xl font-extrabold mb-4 bg-gradient-to-r from-purple-700 to-purple-500 dark:from-purple-400 dark:to-purple-200 bg-clip-text text-transparent">
+        Software Developer & IT Systems Engineer
+      </h2>
+      <p class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+        I design, build, support, and secure software systems, networks,
+        and data-driven platforms with a strong focus on reliability,
+        performance, and real-world problem solving.
+      </p>
+      <div class="flex gap-4">
+        <a href="#projects" class="btn-primary text-white px-6 py-2 rounded-lg font-medium transition">View Projects</a>
+        <a href="#" class="btn-outline px-6 py-2 rounded-lg font-medium transition" onclick="alert('CV download simulation — replace with actual file')">Download CV</a>
+      </div>
+    </div>
+    <!-- Profile image upload -->
+    <div class="flex justify-center">
+      <div class="profile-upload-wrapper">
+        <input type="file" id="profileUpload" accept="image/*" />
+        <label for="profileUpload" class="profile-upload-label block">
+          <img src="https://placehold.co/400x400/9333ea/ffffff?text=Evans" alt="Profile"
+            class="w-56 h-56 object-cover rounded-full border-4 border-purple-500 dark:border-purple-700 shadow-2xl" id="profilePreview">
+          <div class="text-center text-xs text-purple-600 dark:text-purple-400 mt-2"><i class="fas fa-camera mr-1"></i>Click to upload your image</div>
+        </label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-20 bg-white dark:bg-black/60 backdrop-blur-sm transition-colors">
+  <div class="max-w-6xl mx-auto px-4">
+    <h3 class="text-3xl font-bold mb-8 text-purple-700 dark:text-purple-400 border-l-8 border-purple-500 dark:border-purple-700 pl-4">About Me</h3>
+    <div class="flex flex-col md:flex-row items-center gap-8">
+      <div class="profile-upload-wrapper">
+        <input type="file" id="aboutImageUpload" accept="image/*" />
+        <label for="aboutImageUpload" class="profile-upload-label block">
+          <img src="https://placehold.co/400x400/6b21a5/e9d5ff?text=About" alt="About Me Image"
+               class="w-48 h-48 object-cover rounded-lg border-2 border-purple-500 dark:border-purple-700 shadow-xl" id="aboutPreview">
+          <div class="text-center text-xs text-purple-600 dark:text-purple-400 mt-1"><i class="fas fa-camera mr-1"></i>upload your photo</div>
+        </label>
+      </div>
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed text-lg">
+        I work across software development, IT support, networking, and data
+        systems. My strength is bridging code, infrastructure, and operations —
+        building systems that actually run in production, stay secure, and
+        scale. I’m comfortable troubleshooting live systems, writing clean
+        backend logic, managing databases, and configuring networks.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section id="roles" class="py-20">
+  <div class="max-w-6xl mx-auto px-4">
+    <h3 class="text-3xl font-bold mb-10 text-purple-700 dark:text-purple-400 border-l-8 border-purple-500 dark:border-purple-700 pl-4">Target Roles</h3>
+    <div class="grid md:grid-cols-4 gap-6">
+      <div class="role-card p-6 bg-white dark:bg-cardBg border border-purple-200 dark:border-purple-900 rounded-xl shadow-xl cursor-pointer" onclick="console.log('Software Developer clicked')">
+        <h4 class="font-bold text-xl mb-2 text-purple-700 dark:text-purple-300"><i class="fas fa-code mr-2"></i>Software Developer</h4>
+        <p class="text-sm text-gray-600 dark:text-gray-400">Web applications, APIs, authentication systems, dashboards, automation.</p>
+      </div>
+      <div class="role-card p-6 bg-white dark:bg-cardBg border border-purple-200 dark:border-purple-900 rounded-xl shadow-xl cursor-pointer" onclick="console.log('IT Support clicked')">
+        <h4 class="font-bold text-xl mb-2 text-purple-700 dark:text-purple-300"><i class="fas fa-laptop mr-2"></i>IT Support</h4>
+        <p class="text-sm text-gray-600 dark:text-gray-400">System troubleshooting, Linux/Windows administration, end-user support.</p>
+      </div>
+      <div class="role-card p-6 bg-white dark:bg-cardBg border border-purple-200 dark:border-purple-900 rounded-xl shadow-xl cursor-pointer" onclick="console.log('Data Systems clicked')">
+        <h4 class="font-bold text-xl mb-2 text-purple-700 dark:text-purple-300"><i class="fas fa-database mr-2"></i>Data Systems</h4>
+        <p class="text-sm text-gray-600 dark:text-gray-400">Databases, data modeling, reporting dashboards, system analytics.</p>
+      </div>
+      <div class="role-card p-6 bg-white dark:bg-cardBg border border-purple-200 dark:border-purple-900 rounded-xl shadow-xl cursor-pointer" onclick="console.log('Network Engineering clicked')">
+        <h4 class="font-bold text-xl mb-2 text-purple-700 dark:text-purple-300"><i class="fas fa-network-wired mr-2"></i>Network Engineering</h4>
+        <p class="text-sm text-gray-600 dark:text-gray-400">Network configuration, monitoring, security, traffic analysis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS - with updated GitHub username Evans-28 -->
+<section id="projects" class="py-20 bg-white dark:bg-black/60 transition-colors">
+  <div class="max-w-6xl mx-auto px-4">
+    <h3 class="text-3xl font-bold mb-10 text-purple-700 dark:text-purple-400 border-l-8 border-purple-500 dark:border-purple-700 pl-4">Key Projects</h3>
+    <p class="text-gray-600 dark:text-gray-400 mb-6 -mt-4 text-sm flex items-center gap-2"><i class="fab fa-github text-purple-500"></i> Click any project card to view the repository on GitHub (screenshots, README, code).</p>
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- All project links now use Evans-28 username -->
+      <div class="project-card p-6 border border-purple-200 dark:border-purple-800 rounded-xl bg-white dark:bg-cardBg shadow-lg" onclick="window.open('https://github.com/Evans-28/ecommerce-platform', '_blank')">
+        <div class="flex items-center justify-between">
+          <h4 class="font-bold text-xl text-purple-700 dark:text-purple-300">E-Commerce Platform</h4>
+          <i class="fab fa-github text-purple-500 text-xl"></i>
+        </div>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Full-stack system with authentication, payments, database design, admin dashboard.</p>
+        <p class="text-xs text-purple-600 dark:text-purple-400">Tech: PHP, MySQL, Tailwind, APIs</p>
+        <div class="mt-2 text-xs text-gray-500 dark:text-gray-400"><i class="fas fa-external-link-alt mr-1"></i>github.com/Evans-28/ecommerce-platform</div>
+      </div>
+
+      <div class="project-card p-6 border border-purple-200 dark:border-purple-800 rounded-xl bg-white dark:bg-cardBg shadow-lg" onclick="window.open('https://github.com/Evans-28/solar-monitor', '_blank')">
+        <div class="flex items-center justify-between">
+          <h4 class="font-bold text-xl text-purple-700 dark:text-purple-300">Solar Monitoring Network</h4>
+          <i class="fab fa-github text-purple-500 text-xl"></i>
+        </div>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Real-time data acquisition, network transmission, centralized dashboard.</p>
+        <p class="text-xs text-purple-600 dark:text-purple-400">Tech: IoT, Networking, Data Visualization</p>
+        <div class="mt-2 text-xs text-gray-500 dark:text-gray-400"><i class="fas fa-external-link-alt mr-1"></i>github.com/Evans-28/solar-monitor</div>
+      </div>
+
+      <div class="project-card p-6 border border-purple-200 dark:border-purple-800 rounded-xl bg-white dark:bg-cardBg shadow-lg" onclick="window.open('https://github.com/Evans-28/network-security-lab', '_blank')">
+        <div class="flex items-center justify-between">
+          <h4 class="font-bold text-xl text-purple-700 dark:text-purple-300">Network Security Lab</h4>
+          <i class="fab fa-github text-purple-500 text-xl"></i>
+        </div>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Traffic capture, handshake analysis, intrusion detection testing.</p>
+        <p class="text-xs text-purple-600 dark:text-purple-400">Tech: Linux, Wireshark, tcpdump</p>
+        <div class="mt-2 text-xs text-gray-500 dark:text-gray-400"><i class="fas fa-external-link-alt mr-1"></i>github.com/Evans-28/network-security-lab</div>
+      </div>
+
+      <div class="project-card p-6 border border-purple-200 dark:border-purple-800 rounded-xl bg-white dark:bg-cardBg shadow-lg" onclick="window.open('https://github.com/Evans-28/it-automation', '_blank')">
+        <div class="flex items-center justify-between">
+          <h4 class="font-bold text-xl text-purple-700 dark:text-purple-300">IT Automation Scripts</h4>
+          <i class="fab fa-github text-purple-500 text-xl"></i>
+        </div>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">System cleanup, optimization, monitoring scripts.</p>
+        <p class="text-xs text-purple-600 dark:text-purple-400">Tech: Bash, Python</p>
+        <div class="mt-2 text-xs text-gray-500 dark:text-gray-400"><i class="fas fa-external-link-alt mr-1"></i>github.com/Evans-28/it-automation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-20">
+  <div class="max-w-6xl mx-auto px-4">
+    <h3 class="text-3xl font-bold mb-10 text-purple-700 dark:text-purple-400 border-l-8 border-purple-500 dark:border-purple-700 pl-4">Skills</h3>
+    <div class="grid md:grid-cols-4 gap-6 text-sm">
+      <div class="skill-card p-5 bg-white dark:bg-cardBg border border-purple-200 dark:border-purple-900 rounded-xl shadow-lg">
+        <h4 class="font-bold text-lg mb-3 text-purple-700 dark:text-purple-300"><i class="fas fa-code mr-2"></i>Languages</h4>
+        <ul class="space-y-1 text-gray-600 dark:text-gray-400"><li>PHP</li><li>JavaScript</li><li>Python</li><li>Bash</li></ul>
+      </div>
+      <div class="skill-card p-5 bg-white dark:bg-cardBg border border-purple-200 dark:border-purple-900 rounded-xl shadow-lg">
+        <h4 class="font-bold text-lg mb-3 text-purple-700 dark:text-purple-300"><i class="fas fa-globe mr-2"></i>Web & Frameworks</h4>
+        <ul class="space-y-1 text-gray-600 dark:text-gray-400"><li>HTML/CSS</li><li>Tailwind</li><li>REST APIs</li></ul>
+      </div>
+      <div class="skill-card p-5 bg-white dark:bg-cardBg border border-purple-200 dark:border-purple-900 rounded-xl shadow-lg">
+        <h4 class="font-bold text-lg mb-3 text-purple-700 dark:text-purple-300"><i class="fas fa-server mr-2"></i>Systems & IT</h4>
+        <ul class="space-y-1 text-gray-600 dark:text-gray-400"><li>Linux</li><li>Windows</li><li>Virtualization</li></ul>
+      </div>
+      <div class="skill-card p-5 bg-white dark:bg-cardBg border border-purple-200 dark:border-purple-900 rounded-xl shadow-lg">
+        <h4 class="font-bold text-lg mb-3 text-purple-700 dark:text-purple-300"><i class="fas fa-chart-line mr-2"></i>Networking & Data</h4>
+        <ul class="space-y-1 text-gray-600 dark:text-gray-400"><li>TCP/IP</li><li>Databases</li><li>Monitoring</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT - updated GitHub username -->
+<section id="contact" class="py-20 bg-white dark:bg-black/70 transition-colors">
+  <div class="max-w-6xl mx-auto px-4">
+    <h3 class="text-3xl font-bold mb-6 text-purple-700 dark:text-purple-400 border-l-8 border-purple-500 dark:border-purple-700 pl-4">Contact</h3>
+    <p class="mb-6 text-gray-700 dark:text-gray-300 text-lg">
+      Open to roles in software development, IT support, data systems, and network engineering.
+    </p>
+    <div class="space-y-2 text-gray-700 dark:text-gray-300">
+      <p><i class="fas fa-envelope text-purple-600 dark:text-purple-400 w-6"></i> Email: <strong class="text-purple-700 dark:text-purple-300">oduorevans787@gmail.com</strong> 
+        <button onclick="copyToClipboard('oduorevans787@gmail.com')" class="ml-3 text-xs bg-purple-200 dark:bg-purple-900 px-2 py-1 rounded hover:bg-purple-300 dark:hover:bg-purple-700 transition"><i class="far fa-copy mr-1"></i>copy</button>
+      </p>
+      <p><i class="fab fa-github text-purple-600 dark:text-purple-400 w-6"></i> GitHub: <span class="text-purple-700 dark:text-purple-300">github.com/Evans-28</span> 
+        <button onclick="copyToClipboard('github.com/Evans-28')" class="ml-3 text-xs bg-purple-200 dark:bg-purple-900 px-2 py-1 rounded hover:bg-purple-300 dark:hover:bg-purple-700 transition"><i class="far fa-copy mr-1"></i>copy</button>
+      </p>
+      <p><i class="fab fa-linkedin text-purple-600 dark:text-purple-400 w-6"></i> LinkedIn: <span class="text-purple-700 dark:text-purple-300">linkedin.com/in/evans-onyango</span> 
+        <button onclick="copyToClipboard('linkedin.com/in/evans-onyango')" class="ml-3 text-xs bg-purple-200 dark:bg-purple-900 px-2 py-1 rounded hover:bg-purple-300 dark:hover:bg-purple-700 transition"><i class="far fa-copy mr-1"></i>copy</button>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer class="py-6 text-center text-sm text-purple-600 dark:text-purple-400 border-t border-purple-200 dark:border-purple-900">
+  © 2026 Evans Onyango. All rights reserved. <span class="text-purple-400">|</span> <span class="text-gray-500">GitHub: Evans-28</span>
+</footer>
+
+<!-- INTERACTIVITY SCRIPT -->
+<script>
+  // Image upload previews
+  document.getElementById('profileUpload').addEventListener('change', function(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('profilePreview').src = e.target.result;
+      }
+      reader.readAsDataURL(file);
+    }
+  });
+  document.getElementById('aboutImageUpload').addEventListener('change', function(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('aboutPreview').src = e.target.result;
+      }
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // Copy to clipboard
+  window.copyToClipboard = function(text) {
+    navigator.clipboard.writeText(text).then(() => {
+      alert(`Copied: ${text}`);
+    }).catch(() => {
+      alert('Could not copy');
+    });
+  }
+
+  // THEME TOGGLE
+  const themeToggle = document.getElementById('themeToggle');
+  const themeText = document.getElementById('themeText');
+  const html = document.documentElement;
+
+  if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    html.classList.add('dark');
+    themeText.innerText = 'Dark';
+  } else {
+    html.classList.remove('dark');
+    themeText.innerText = 'Light';
+  }
+
+  themeToggle.addEventListener('click', () => {
+    if (html.classList.contains('dark')) {
+      html.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+      themeText.innerText = 'Light';
+    } else {
+      html.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+      themeText.innerText = 'Dark';
+    }
+  });
+</script>
+</body>
+</html>
